@@ -1,0 +1,149 @@
+openapi: 3.1.0
+info:
+  title: SIAKAD API Manajemen Data Mahasiswa — Final Project UAS
+  version: 1.0.0
+  description: >
+    REST API Sistem Informasi Akademik untuk pengelolaan data mahasiswa dengan
+    autentikasi scrypt, otorisasi JWT RBAC, hardening keamanan, error handling
+    terpusat, dan health checks (Raihan Anugrah Pratama - 240160221036).
+servers:
+  - url: http://localhost:3016
+    description: Server lokal / production build
+tags:
+  - name: Kesehatan
+    description: Endpoint liveness (/health) dan readiness (/ready)
+  - name: Auth
+    description: Registrasi, login JWT, dan profil pengguna
+  - name: Mahasiswa
+    description: Operasi CRUD dan pencarian data mahasiswa (terlindungi JWT + RBAC)
+paths:
+  /health:
+    get:
+      tags: [Kesehatan]
+      summary: Liveness probe — memeriksa proses aplikasi berjalan
+      responses:
+        "200":
+          description: Proses aplikasi berjalan normal
+  /ready:
+    get:
+      tags: [Kesehatan]
+      summary: Readiness probe — memeriksa konfigurasi dan koneksi database SQLite
+      responses:
+        "200":
+          description: Instance siap menerima trafik
+        "503":
+          description: Database atau konfigurasi belum siap
+  /api/auth/register:
+    post:
+      tags: [Auth]
+      summary: Mendaftarkan akun pengguna baru (role dipaksa mahasiswa)
+      responses:
+        "201":
+          description: Registrasi berhasil
+        "400":
+          description: Data registrasi tidak valid
+        "409":
+          description: Email atau NIM sudah terdaftar
+  /api/auth/login:
+    post:
+      tags: [Auth]
+      summary: Autentikasi pengguna dan menerbitkan JWT Access Token
+      responses:
+        "200":
+          description: Login berhasil dan token diterbitkan
+        "400":
+          description: Format login tidak valid
+        "401":
+          description: Email atau password salah
+  /api/auth/me:
+    get:
+      tags: [Auth]
+      summary: Mengambil profil pengguna yang sedang terautentikasi
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Profil pengguna berhasil diambil
+        "401":
+          description: Token tidak ada atau tidak valid
+  /api/mahasiswa:
+    get:
+      tags: [Mahasiswa]
+      summary: Menampilkan daftar mahasiswa dengan filter opsional (prodi, angkatan)
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Daftar mahasiswa berhasil diambil
+        "400":
+          description: Parameter filter tidak valid
+        "401":
+          description: Belum terautentikasi
+    post:
+      tags: [Mahasiswa]
+      summary: Menambahkan mahasiswa baru (role admin, dosen, staf)
+      security:
+        - bearerAuth: []
+      responses:
+        "201":
+          description: Mahasiswa berhasil ditambahkan
+        "400":
+          description: Input mahasiswa tidak valid
+        "401":
+          description: Belum terautentikasi
+        "403":
+          description: Role tidak memiliki izin
+        "409":
+          description: NIM mahasiswa sudah terdaftar
+  /api/mahasiswa/{nim}:
+    get:
+      tags: [Mahasiswa]
+      summary: Mengambil detail satu mahasiswa berdasarkan NIM
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Detail mahasiswa berhasil diambil
+        "400":
+          description: Parameter nim tidak valid
+        "401":
+          description: Belum terautentikasi
+        "404":
+          description: Mahasiswa tidak ditemukan
+    patch:
+      tags: [Mahasiswa]
+      summary: Memperbarui sebagian data mahasiswa (role admin, dosen, staf)
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Data mahasiswa berhasil diperbarui
+        "400":
+          description: Input perubahan tidak valid
+        "401":
+          description: Belum terautentikasi
+        "403":
+          description: Role tidak memiliki izin
+        "404":
+          description: Mahasiswa tidak ditemukan
+    delete:
+      tags: [Mahasiswa]
+      summary: Menghapus mahasiswa berdasarkan NIM (role admin, staf)
+      security:
+        - bearerAuth: []
+      responses:
+        "204":
+          description: Mahasiswa berhasil dihapus tanpa body
+        "401":
+          description: Belum terautentikasi
+        "403":
+          description: Role tidak memiliki izin
+        "404":
+          description: Mahasiswa tidak ditemukan
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+

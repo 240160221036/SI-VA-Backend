@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "allowImportingTsExtensions": true,
+    "rewriteRelativeImportExtensions": true,
+    "outDir": "dist",
+    "rootDir": "."
+  },
+  "include": ["app.ts", "server.ts", "src/**/*.ts"],
+  "exclude": ["node_modules", "dist", "tests", "scripts", "prisma/generated"]
+}
+

@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "Node16",
+    "moduleResolution": "Node16",
+    "outDir": "dist",
+    "rootDir": ".",
+    "strict": false,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true
+  },
+  "include": ["*.ts", "src/**/*.ts", "scripts/**/*.ts", "tests/**/*.ts", "prisma/seed.ts"],
+  "exclude": ["node_modules", "dist", "prisma/generated"]
+}
+

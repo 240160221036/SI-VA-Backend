@@ -6,3 +6,24 @@ postman/
 node_modules/
 **/node_modules/
 
+# Environment variables
+.env
+**/.env
+.env.*
+**/.env.*
+!.env.example
+!**/.env.example
+
+# Build & Coverage
+dist/
+**/dist/
+coverage/
+**/coverage/
+
+# Local SQLite database & Prisma generated client
+*.db
+*.db-journal
+prisma/generated/
+**/prisma/generated/
+generated/
+**/generated/
