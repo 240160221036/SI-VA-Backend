@@ -34,3 +34,20 @@ npm test
 npm start
 ```
 
+---
+
+## 3. Hasil Pengujian Keamanan Aktual (`npm run typecheck` & `npm test`)
+
+- **`npm run typecheck`:** Lulus (exit code 0).
+- **`npm test`:** **7 PASS, 0 FAIL**:
+
+| No | Skenario Pengujian Keamanan | Hasil Aktual | Status |
+|---:|:---|:---|:---:|
+| 1 | `GET /health` Security Headers (`helmet`) & `X-Request-Id` | `200 OK`, `X-Content-Type-Options: nosniff`, tanpa `X-Powered-By` | **PASS** |
+| 2 | CORS whitelist (`http://localhost:5173`) vs origin asing (`https://evil.test`) | Header ACAO dikirim hanya untuk whitelist | **PASS** |
+| 3 | Body JSON rusak (`{broken`) | `400 Bad Request` tanpa bocoran stack trace `SyntaxError` | **PASS** |
+| 4 | Payload melebihi `100kb` | `413 Payload Too Large` | **PASS** |
+| 5 | Integer overflow (`2147483648`) & nama pendek (`"AB"`) | `400 Bad Request` | **PASS** |
+| 6 | Query `angkatan=abc` & payload SQLi (`' OR '1'='1`) | Query invalid `400`; payload SQLi aman sebagai teks (`total: 0`) | **PASS** |
+| 7 | Rate limiter berulang melebihi batas | `429 Too Many Requests` | **PASS** |
+

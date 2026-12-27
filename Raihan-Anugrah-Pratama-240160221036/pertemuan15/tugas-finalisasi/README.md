@@ -35,3 +35,19 @@ npm run preflight
 npm start
 ```
 
+---
+
+## 3. Hasil Pengujian Aktual (`typecheck`, `test`, `build`, `preflight`, & `SIGTERM`)
+
+- **`npm run typecheck`:** Lulus (exit code 0).
+- **`npm test`:** **7 test lulus, 0 gagal** (3 suites: unit konfigurasi, unit kesiapan, dan integrasi `/health`, `/ready`, CRUD mahasiswa).
+- **`npm run build`:** Lulus, menghasilkan `dist/server.js`.
+- **`npm run preflight` (development):** Lulus dengan exit code `0` (`buildSiap: true`, `masalah: []`).
+- **`NODE_ENV=production DATABASE_URL="" npm run preflight`:** Mengembalikan exit code `1` dengan pesan `"DATABASE_URL wajib diisi ketika NODE_ENV=production"`.
+- **Verifikasi `dist/server.js` & `SIGTERM` Graceful Shutdown:**
+```json
+{"waktu":"2026-12-27T14:38:27.135Z","tingkat":"info","pesan":"Sistem Informasi Akademik API berjalan","port":3115,"lingkungan":"production","databaseUrl":"file:./prisma/dev.db"}
+{"waktu":"2026-12-27T14:38:27.724Z","tingkat":"info","pesan":"sinyal penghentian diterima","sinyal":"SIGTERM"}
+{"waktu":"2026-12-27T14:38:27.727Z","tingkat":"info","pesan":"server berhenti dengan bersih","sinyal":"SIGTERM"}
+```
+

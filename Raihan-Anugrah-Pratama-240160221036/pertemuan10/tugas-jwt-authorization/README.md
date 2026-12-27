@@ -57,3 +57,24 @@ curl -i http://localhost:3010/protected/pengguna \
   -H "Authorization: Bearer <TOKEN_MAHASISWA>"
 ```
 
+---
+
+## 4. Hasil Pengujian Aktual (`npm run typecheck` & `npm test`)
+
+- **`npm run typecheck`:** Lulus (exit code 0).
+- **`npm test`:** **11 PASS, 0 FAIL**:
+
+| No | Skenario Pengujian | Status Aktual | Hasil |
+|---:|:---|:---:|:---:|
+| 1 | `POST /auth/login` menerbitkan token JWT | `200 OK` | **PASS** |
+| 2 | `GET /protected/me` tanpa token | `401 Unauthorized` | **PASS** |
+| 3 | `GET /protected/me` token dimodifikasi 1 karakter | `401 Unauthorized` | **PASS** |
+| 4 | `GET /protected/me` token valid | `200 OK` | **PASS** |
+| 5 | `GET /protected/pengguna` role `mahasiswa` | `403 Forbidden` | **PASS** |
+| 6 | `GET /protected/pengguna` role `dosen` | `200 OK` | **PASS** |
+| 7 | `GET /protected/staf` (`staf=200`, `mahasiswa=403`) | `200` / `403` | **PASS** |
+| 8 | `POST /mahasiswa` role `mahasiswa` | `403 Forbidden` | **PASS** |
+| 9 | `POST /mahasiswa` role `dosen` | `201 Created` | **PASS** |
+| 10 | `GET /mahasiswa` role `mahasiswa` | `200 OK` | **PASS** |
+| 11 | `DELETE /mahasiswa/:nim` role `staf` | `204 No Content` | **PASS** |
+

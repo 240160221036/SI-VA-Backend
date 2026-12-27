@@ -54,3 +54,21 @@ curl -i -X POST http://localhost:3009/auth/login \
   -d '{"email":"raihan@akademik.test","password":"SalahPassword"}'
 ```
 
+---
+
+## 4. Hasil Pengujian Aktual (`npm run typecheck` & `npm test`)
+
+- **`npm run typecheck`:** Lulus (exit code 0).
+- **`npm test`:** **8 PASS, 0 FAIL**:
+
+| No | Skenario Pengujian | Status Aktual | Hasil |
+|---:|:---|:---:|:---:|
+| 1 | `POST /auth/register` valid (tanpa `passwordHash` di response) | `201 Created` | **PASS** |
+| 2 | `POST /auth/register` email duplikat | `409 Conflict` | **PASS** |
+| 3 | `POST /auth/register` input tidak valid / client memilih `role` | `400 Bad Request` | **PASS** |
+| 4 | `POST /auth/login` kredensial valid | `200 OK` | **PASS** |
+| 5 | `POST /auth/login` password salah | `401 Unauthorized` | **PASS** |
+| 6 | `POST /auth/login` email tidak terdaftar (pesan umum identik) | `401 Unauthorized` | **PASS** |
+| 7 | Penyimpanan database memakai `scrypt$salt$key` (bukan plaintext) | Terverifikasi | **PASS** |
+| 8 | `POST /mahasiswa` terintegrasi tetap berjalan | `201 Created` | **PASS** |
+

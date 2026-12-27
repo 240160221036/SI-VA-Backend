@@ -107,3 +107,11 @@ Response `400 Bad Request` (Input Tidak Valid):
 }
 ```
 
+---
+
+## 5. Hasil Pengujian Aktual
+
+- **`npm run typecheck` (`tsc --noEmit`):** Lulus tanpa error.
+- **`npm test` (`node --experimental-strip-types test.ts`):** **10 PASS, 0 FAIL** (`GET /health` 200, `POST /mahasiswa` 201, validasi `400`, duplikat `409`, filter `?prodi` 200, detail 200, `PATCH` 200, `DELETE` 204, pasca-hapus `404`, endpoint asing `404`).
+- **Uji Persistensi Lintas Restart (`../../Latihan-Individu/test-persistence.ts`):** **LULUS** — data yang dibuat di sesi server pertama berhasil dibaca kembali dari SQLite pada sesi server berikutnya setelah restart.
+

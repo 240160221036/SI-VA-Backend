@@ -101,3 +101,24 @@ curl -i -X PATCH http://localhost:3008/mahasiswa/240160221036 \
 curl -i -X DELETE http://localhost:3008/mahasiswa/240160221036
 ```
 
+---
+
+## 5. Hasil Pengujian Aktual (`npm test`)
+
+Total pengujian terintegrasi: **12 PASS, 0 FAIL** (`node --experimental-strip-types test.ts`):
+
+| No | Skenario Uji | Status Aktual | Hasil |
+|---:|:---|:---:|:---:|
+| 1 | `GET /mahasiswa` | `200 OK` | **PASS** |
+| 2 | `POST /mahasiswa` data valid | `201 Created` | **PASS** |
+| 3 | `GET /mahasiswa/240160221036` | `200 OK` | **PASS** |
+| 4 | `POST /mahasiswa` field wajib kosong | `400 Bad Request` (`details` >= 3 pesan) | **PASS** |
+| 5 | `POST /mahasiswa` tipe data salah (`nim: 12345`, `angkatan: "2024"`) | `400 Bad Request` | **PASS** |
+| 6 | `POST /mahasiswa` NIM duplikat | `409 Conflict` | **PASS** |
+| 7 | `PATCH /mahasiswa/240160221036` data valid | `200 OK` | **PASS** |
+| 8 | `PATCH /mahasiswa/240160221036` `angkatan` di luar rentang | `400 Bad Request` | **PASS** |
+| 9 | `PATCH /mahasiswa/999999999999` tidak ada | `404 Not Found` | **PASS** |
+| 10 | `DELETE /mahasiswa/240160221036` tersedia | `204 No Content` | **PASS** |
+| 11 | `DELETE /mahasiswa/240160221036` tidak ada | `404 Not Found` | **PASS** |
+| 12 | `GET /endpoint-asing` | `404 Not Found` | **PASS** |
+

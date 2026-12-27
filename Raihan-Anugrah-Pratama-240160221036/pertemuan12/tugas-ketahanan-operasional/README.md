@@ -32,3 +32,23 @@ npm test
 npm start
 ```
 
+---
+
+## 3. Hasil Pengujian & Contoh Baris Log JSON Aktual
+
+- **`npm run typecheck`:** Lulus (exit code 0).
+- **`npm test`:** **6 PASS, 0 FAIL**:
+  1. `bacaKonfigurasi` melaporkan seluruh error konfigurasi sekaligus (`PORT`, `NODE_ENV`, `JWT_SECRET`).
+  2. `GET /health` mengembalikan `200` dengan `X-Request-Id` identik pada header dan body JSON.
+  3. Duplikat NIM (`Prisma P2002`) -> `409 CONFLICT` + `requestId`.
+  4. Update NIM tidak ada (`Prisma P2025`) -> `404 NOT_FOUND`.
+  5. Endpoint asing (`GET /tidak-ada`) -> `404 NOT_FOUND` + `requestId`.
+  6. Body JSON rusak (`{broken`) -> `400 VALIDATION_ERROR`.
+
+Contoh baris log JSON terstruktur pada `stderr` saat pengujian aktual:
+```json
+{"waktu":"2026-12-27T14:37:13.212Z","tingkat":"warn","pesan":"request ditolak","requestId":"06e67307-8434-4b49-9c25-5dbc3679687d","statusCode":409,"code":"CONFLICT","errorName":"PrismaClientKnownRequestError"}
+{"waktu":"2026-12-27T14:37:13.219Z","tingkat":"warn","pesan":"request ditolak","requestId":"138c3626-27ac-4244-84c9-3922ba64c026","statusCode":404,"code":"NOT_FOUND","errorName":"PrismaClientKnownRequestError"}
+{"waktu":"2026-12-27T14:37:13.227Z","tingkat":"warn","pesan":"request ditolak","requestId":"870c6599-6621-4af7-a92f-04f9ab808810","statusCode":400,"code":"VALIDATION_ERROR","errorName":"SyntaxError"}
+```
+

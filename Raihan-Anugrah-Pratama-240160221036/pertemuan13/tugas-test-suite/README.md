@@ -29,9 +29,23 @@ npm run typecheck
 npm test
 ```
 
-## 3. Hasil Pengujian Aktual
+## 3. Daftar Endpoint yang Diuji & Hasil Pengujian Aktual
 
-- **Unit Tests:** 5 test lulus, 0 gagal.
-- **Integration Tests:** 10 test lulus, 0 gagal.
-- **Total:** 15 test lulus, 0 gagal, dan dapat dijalankan berulang secara deterministik.
+Endpoint yang dicakup pada suite integrasi (`tests/integration/mahasiswa.test.ts`):
+- `GET /health`
+- `POST /auth/register` & `POST /auth/login`
+- `GET /api/mahasiswa` & `GET /api/mahasiswa?prodi=...&angkatan=...`
+- `GET /api/mahasiswa/:nim`
+- `POST /api/mahasiswa`
+- `PATCH /api/mahasiswa/:nim`
+- `DELETE /api/mahasiswa/:nim`
+- Middleware `404` (`/tidak-ada`)
+
+Hasil aktual `npm run typecheck` (lulus) & `npm test` (**15 test lulus, 0 gagal**):
+```text
+ℹ tests 15
+ℹ suites 2
+ℹ pass 15
+ℹ fail 0
+```
 

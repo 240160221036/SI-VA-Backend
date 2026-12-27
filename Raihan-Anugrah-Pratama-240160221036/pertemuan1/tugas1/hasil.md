@@ -15,7 +15,7 @@ Sistem Informasi Perpustakaan merupakan sistem yang dirancang untuk membantu pet
 
 Diagram arsitektur menggambarkan alur komunikasi antara client, backend API, dan database pada Sistem Informasi Perpustakaan.
 
-![Diagram Arsitektur API](diagram.png)
+![Diagram Arsitektur API](Diagram_Arsitektur.png)
 
 ### Alur Komunikasi
 
